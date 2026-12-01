@@ -1,6 +1,0 @@
-comparison,metric,estimate,lower_95_percentile,upper_95_percentile
-random_forest_minus_logistic_regression,roc_auc,0.0019478674210131608,-0.005204409827171996,0.008858792528869267
-random_forest_minus_logistic_regression,average_precision,0.029515506136998937,0.007122394593213505,0.049139039509022264
-random_forest_minus_logistic_regression,precision,0.01379310344827589,-0.017446153026752377,0.044076538573543655
-random_forest_minus_logistic_regression,recall,-0.0401069518716578,-0.07219251336898397,-0.008021390374331472
-random_forest_minus_logistic_regression,f1,-0.01883725377701273,-0.04768912299301766,0.008730112094266936
