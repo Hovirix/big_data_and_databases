@@ -1,4 +1,4 @@
-"""Training-only tuning: nix develop --command uv run python -m src.train"""
+"""Training-only tuning: uv run --locked python -m src.train"""
 
 import hashlib
 import json
@@ -75,7 +75,7 @@ def model_specs(seed):
     }
 
 
-def tune(source=Path("data/Telco-Customer-Churn.csv"), preparation=Path("outputs/modelling")):
+def tune(source=Path("data/Telco-Customer-Churn.csv"), preparation=Path("outputs/python_reference")):
     require_unfrozen(preparation)
     X, y, folds, baseline, preparation_settings = load_training(source, preparation)
     output = preparation / "tuning"
@@ -152,8 +152,8 @@ def tune(source=Path("data/Telco-Customer-Churn.csv"), preparation=Path("outputs
     )
     report = f"""# Training-only model comparison
 
-Reproduce after `src.prepare`: `nix develop --command uv run python -m src.train`.
-Checks: `nix develop --command uv run python -m unittest tests.test_train`.
+Reproduce after `src.prepare`: `uv run --locked python -m src.train`.
+Checks: `uv run --locked python -m unittest tests.test_train`.
 Source: [IBM Telco Customer Churn](https://github.com/IBM/telco-customer-churn-on-icp4d).
 
 All models use the saved {len(X):,} training customers and the baseline's exact
@@ -187,11 +187,11 @@ The same folds were used for tuning and comparison, so selected CV scores can
 be optimistic; they are not independent final performance estimates.
 Earlier descriptive exploration also used the full dataset.
 
-No final full-training refit, test transformation, test prediction or test
-evaluation has been performed. Next, keep settings fixed, fit both selected
-pipelines and the baseline on training data, then evaluate once on the saved
-test customers. Report probability-based ROC-AUC, precision, recall, F1 and
-confusion matrices. Interpret predictors as associations, not causal effects.
+This document describes training-only tuning. The completed Python reference is in
+`../final/evaluation.md`. Authoritative KNIME performance and interpretation are
+in `outputs/native/core/`; the native training-only robustness study is in
+`outputs/native/diagnostics/`. Original test results were already examined;
+subsequent extensions are retrospective sensitivity work, not an untouched trial.
 """
     (output / "comparison.md").write_text(report)
     return comparison
@@ -199,4 +199,4 @@ confusion matrices. Interpret predictors as associations, not causal effects.
 
 if __name__ == "__main__":
     tune()
-    print("Training CV comparison → outputs/modelling/tuning/comparison.md")
+    print("Training CV comparison → outputs/python_reference/tuning/comparison.md")

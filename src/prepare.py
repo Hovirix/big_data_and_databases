@@ -1,4 +1,4 @@
-"""Run: nix develop --command uv run python -m src.prepare
+"""Run: uv run --locked python -m src.prepare
 
 Source: https://github.com/IBM/telco-customer-churn-on-icp4d
 Split, preprocessing and training-only baseline; no final test evaluation.
@@ -46,7 +46,7 @@ def require_unfrozen(output):
         raise FileExistsError("Final evaluation is frozen; choose a new output directory.")
 
 
-def prepare(source=Path("data/Telco-Customer-Churn.csv"), output=Path("outputs/modelling")):
+def prepare(source=Path("data/Telco-Customer-Churn.csv"), output=Path("outputs/python_reference")):
     require_unfrozen(output)
     df = pd.read_csv(source)
     if set(df.columns) != {field[0] for field in FIELDS}:
@@ -134,8 +134,8 @@ def prepare(source=Path("data/Telco-Customer-Churn.csv"), output=Path("outputs/m
     (output / "baseline_cv_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     report = f"""# Preparation and majority baseline
 
-Reproduce: `nix develop --command uv run python -m src.prepare`
-Check: `nix develop --command uv run python -m unittest tests.test_prepare`
+Reproduce: `uv run --locked python -m src.prepare`
+Check: `uv run --locked python -m unittest tests.test_prepare`
 
 - Shared stratified 80/20 split, seed {SEED}: {len(train):,} training / {len(test):,} test customers.
 - `split_ids.csv` preserves partition membership and row order within each partition.
@@ -166,9 +166,10 @@ The majority baseline predicts No for every validation customer. Its positive-cl
 probability is zero; precision is undefined without positive predictions and reported
 as zero (`zero_division=0`). It detects no churners.
 
-The test set has not been transformed or evaluated. Next: compare Logistic Regression
-and Random Forest using the same training folds; reserve test evaluation until model
-settings are fixed. The earlier full-dataset descriptive exploration remains a limitation.
+This document describes the preparation stage only. The completed Python reference
+is in `final/evaluation.md`; authoritative KNIME outputs are in
+`outputs/native/core/`. The original split and five validation folds are preserved.
+Earlier full-data exploration remains a limitation of the overall study.
 """
     (output / "preparation.md").write_text(report)
     return settings, metrics
@@ -176,4 +177,4 @@ settings are fixed. The earlier full-dataset descriptive exploration remains a l
 
 if __name__ == "__main__":
     prepare()
-    print("Preparation + baseline → outputs/modelling/preparation.md")
+    print("Preparation + baseline → outputs/python_reference/preparation.md")

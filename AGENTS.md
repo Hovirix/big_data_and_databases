@@ -3,10 +3,10 @@
 ##  context
 This is project using IBM's Telco Customer Churn dataset. The objective is to predict customer churn, compare Logistic Regression and Random Forest, and translate findings into practical retention recommendations.
 
-We are developing the complete analysis in Python first. It will subsequently be ported to KNIME, which is required for the final course implementation. Keep the Python solution straightforward and easy to reproduce in KNIME.
+The authoritative predictive analysis is implemented in native KNIME. Python provides a separately labelled reference implementation, deterministic auxiliary data preparation, independent numerical checks, and report figures. The existing test split has already been inspected; supplementary work is retrospective robustness analysis, not a new untouched confirmation.
 
 ## Research Question
-To what extent can customer demographics, subscription characteristics, and service usage predict customer churn, and which factors are most strongly associated with churn?
+To what extent can customer demographics, subscription characteristics, and subscribed services predict customer churn, and which factors are most strongly associated with churn?
 
 ## Existing reference
 https://github.com/IBM/telco-customer-churn-on-icp4d

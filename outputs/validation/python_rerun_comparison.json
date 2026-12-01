@@ -1,0 +1,14 @@
+{
+  "majority_baseline": {
+    "max_probability_difference": 0.0,
+    "changed_classifications": 0
+  },
+  "logistic_regression": {
+    "max_probability_difference": 0.0,
+    "changed_classifications": 0
+  },
+  "random_forest": {
+    "max_probability_difference": 0.0,
+    "changed_classifications": 0
+  }
+}

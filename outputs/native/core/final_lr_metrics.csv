@@ -1,0 +1,2 @@
+"TP","FP","TN","FN","recall","precision","f1","roc_auc","model","validation_fold","candidate"
+209,110,925,165,0.5588235294117647,0.6551724137931034,0.6031746031746031,0.8410860523392494,"logistic_regression",0,2

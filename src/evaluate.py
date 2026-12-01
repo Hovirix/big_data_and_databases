@@ -1,4 +1,4 @@
-"""Final evaluation: nix develop --command uv run python -m src.evaluate
+"""Final evaluation: uv run --locked python -m src.evaluate
 
 Uses frozen tuning settings; refuses to overwrite completed final results.
 New evaluations archive executed analysis sources in final/source/.
@@ -12,6 +12,12 @@ import hashlib
 from html import escape
 import json
 import math
+import joblib
+import platform
+import sys
+import importlib.metadata
+import contextlib
+import io
 from pathlib import Path
 
 import pandas as pd
@@ -24,7 +30,7 @@ from .prepare import CATEGORICAL, NUMERIC
 from .train import load_training, model_specs
 
 
-def validate_results(source=Path("data/Telco-Customer-Churn.csv"), preparation=Path("outputs/modelling")):
+def validate_results(source=Path("data/Telco-Customer-Churn.csv"), preparation=Path("outputs/python_reference")):
     """Audit saved final results without fitting models or changing files."""
     output = preparation / "final"
     frozen = json.loads((output / "frozen_settings.json").read_text())
@@ -132,7 +138,7 @@ def coefficient_contrasts(pipeline):
     return pd.DataFrame(rows)
 
 
-def evaluate(source=Path("data/Telco-Customer-Churn.csv"), preparation=Path("outputs/modelling")):
+def evaluate(source=Path("data/Telco-Customer-Churn.csv"), preparation=Path("outputs/python_reference")):
     output = preparation / "final"
     if (output / "test_metrics.csv").exists():
         raise FileExistsError("Final evaluation already exists; inspect saved results, do not retune.")
@@ -186,6 +192,20 @@ def evaluate(source=Path("data/Telco-Customer-Churn.csv"), preparation=Path("out
     frozen_path.write_text(json.dumps(frozen, indent=2) + "\n")
     for model in models.values():
         model.fit(X_train, y_train)
+    archive_models = output / "models"
+    archive_models.mkdir(exist_ok=True)
+    for name, model in models.items():
+        joblib.dump(model, archive_models / f"{name}.joblib", compress=3)
+    environment = {
+        "python": sys.version, "platform": platform.platform(), "machine": platform.machine(),
+        "packages": {dist.metadata["Name"]: dist.version for dist in importlib.metadata.distributions()},
+        "model_sha256": {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in archive_models.glob("*.joblib")},
+    }
+    (output / "environment.json").write_text(json.dumps(environment, indent=2) + "\n")
+    version_text = io.StringIO()
+    with contextlib.redirect_stdout(version_text):
+        sklearn.show_versions()
+    (output / "numerical_environment.txt").write_text(version_text.getvalue())
 
     split = pd.read_csv(preparation / "split_ids.csv")
     df = pd.read_csv(source).set_index("customerID")
@@ -255,8 +275,8 @@ def evaluate(source=Path("data/Telco-Customer-Churn.csv"), preparation=Path("out
 
 Source: [IBM Telco Customer Churn](https://github.com/IBM/telco-customer-churn-on-icp4d).
 Execution order: `src.overview` → `src.prepare` → `src.train` → `src.evaluate`.
-Run each from the repository root with `nix develop --command uv run python -m <module>`.
-Tests: `nix develop --command uv run python -m unittest tests.test_train tests.test_evaluate`.
+Run each from the repository root with `uv run --locked python -m <module>`.
+Tests: `uv run --locked python -m unittest tests.test_train tests.test_evaluate`.
 
 Settings and threshold were frozen before evaluation. All models used the same
 {len(X_train):,} training and {len(X_test):,} test customers. Churn = Yes is positive.
@@ -348,7 +368,7 @@ repeats are saved here for review and later KNIME comparison.
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-only", action="store_true", help="Audit saved results; no fitting or writes")
-    parser.add_argument("--preparation", type=Path, default=Path("outputs/modelling"))
+    parser.add_argument("--preparation", type=Path, default=Path("outputs/python_reference"))
     args = parser.parse_args()
     if args.check_only:
         validate_results(preparation=args.preparation)

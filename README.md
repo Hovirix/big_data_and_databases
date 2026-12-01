@@ -1,132 +1,101 @@
-# Telco customer churn — Python analysis
+# Predicting Customer Churn in Telecommunications
 
-Predict churn using pandas and scikit-learn: majority baseline, Logistic Regression
-and Random Forest. Source: [IBM Telco Customer Churn](https://github.com/IBM/telco-customer-churn-on-icp4d).
-The original CSV is preserved. One row represents one customer.
+This is the enhanced analysis. The course PDF report remains to be written.
+Use the native results under `outputs/native/` consistently.
 
-## Environment
+Research question: **To what extent can customer demographics, subscription
+characteristics, and subscribed services predict customer churn, and which factors
+are most strongly associated with churn?** Subscriptions are recorded; actual usage
+intensity is not. This is a retrospective classification benchmark, not a validated
+future-time forecast or an estimate of causal retention effects.
 
-Requires Nix with flakes enabled. From the repository root:
+## Open the KNIME work
 
-```sh
-nix develop
-just sync
-```
+Import these archives into a new local KNIME workspace:
 
-Alternatively, use `direnv allow` with the existing `.envrc`.
+- `knime/Telco-Churn-Core.knwf`: the focused main analysis, both native models,
+  evaluation, native logistic interpretation and native forest permutation tests.
+- `knime/Telco-Training-Diagnostics.knwf`: five-fold, training-only feature-group,
+  missing-value and parameter comparisons. This companion keeps the main flow readable.
 
-## Commands
+Open each workflow and execute all nodes. No Python integration or custom builder
+extension is required to run the bundled workflows. The original dataset, fixed
+customer membership and required auxiliary inputs are embedded. Native exports
+are written to the imported workflow's `results/` folder. Verified copies are
+already available in `outputs/native/core/` and `outputs/native/diagnostics/`.
+Both exported archives were loaded in a separate fresh workspace, reset and executed.
+See `outputs/validation/` for the numerical checks.
 
-Run `just` to list commands:
+The model-scoring and interpretation probabilities/AUCs are produced by native KNIME
+nodes. A deterministic Python helper creates the auxiliary permutation input table;
+it fits no model, supplies no predictions and selects no features. Its source,
+input data and fingerprints are included.
 
-| Command | Purpose |
-|---|---|
-| `just view` | Generate the offline data viewer |
-| `just audit` | Check saved final results without refitting |
-| `just test` | Run tests |
-| `just overview` | Regenerate descriptive outputs |
-| `just prepare`, `just train`, `just evaluate` | Individual modelling stages; frozen runs cannot be overwritten |
-| `just package` | Create `telco-code.zip` |
-| `just package submission.zip` | Choose another archive filename |
+## Report evidence
 
-The ZIP contains `src/`, `tests/`, documentation and environment/lock files.
-It excludes the dataset, analysis outputs, caches and virtual environment.
-To run an extracted copy, also provide `data/Telco-Customer-Churn.csv`.
+`outputs/report_assets/` contains:
 
-## Inspect the completed analysis
+- `figures/`: eleven native-result/topology figures, PNG and SVG.
+- CSV tables for feature/missing sensitivity, test metrics, uncertainty, calibration,
+  outreach capacity, and hypothetical business benefit/cost scenarios.
+- `policy_choice.json`: development-stage pilot candidate chosen from training OOF
+  results under the declared 10% contact capacity, not from test results.
 
-For a quick offline visual check of the original data:
+The primary native models use the same frozen 19-predictor benchmark. The sensitivity
+study explains the retention decision and identifies a simpler future candidate.
+The existing test was already examined; no extension is described as a new untouched
+confirmation. Costs, margin and treatment benefit are assumptions, not measured savings.
 
-```sh
-just view
-```
+## Reproduce checks and figures
 
-Open `outputs/data_view.html` in your browser (no server needed). It includes all
-customer records with search, churn/blank-value filters, group churn charts and
-the CSV fingerprint compared with modelling. It does not rerun models.
-
-```sh
-just audit
-just test
-```
-
-The audit recomputes metrics from saved predictions and checks source/input hashes,
-test IDs and targets, probability ranges, threshold decisions and confusion matrices.
-It does not fit models, rewrite results or prove that the original models were correct.
-Tests use temporary directories and reduced tuning grids; they do not overwrite
-the completed analysis.
-
-Entry points and outputs:
-
-| Script | Purpose | Saved outputs |
-|---|---|---|
-| `src/overview.py` | Dictionary, quality checks, descriptive comparisons | `outputs/overview.md`, `outputs/churn_patterns.md`, supporting CSV/JSON |
-| `src/prepare.py` | Shared split, preprocessing, training-only baseline | `outputs/modelling/preparation.md`, IDs, settings, baseline predictions |
-| `src/train.py` | Training-only five-fold model tuning | `outputs/modelling/tuning/comparison.md`, grid results and selected settings |
-| `src/evaluate.py` | Frozen-setting final evaluation and interpretation | `outputs/modelling/final/evaluation.md`, predictions, metrics, SVG charts |
-
-Code lives in `src/`; tests live in `tests/`. Run modules from the repository
-root with `uv run --locked python -m src.<module>`. Tests are discovered with
-`uv run --locked python -m unittest discover`.
-
-Completed final evaluations refuse to overwrite existing metrics. Do not delete
-results merely to try different settings after seeing test performance.
-
-## Reproduce separately
-
-The existing default outputs record the original completed analysis. To reproduce
-the modelling steps without overwriting them, use a **new, unused directory**:
+KNIME was tested as Analytics Platform 5.12.0 on macOS arm64. Python reference/checks
+use Python 3.12 and the packages pinned in `uv.lock`. From this folder:
 
 ```sh
-uv run --locked python - <<'PY'
-from pathlib import Path
-from src.prepare import prepare
-from src.train import tune
-from src.evaluate import evaluate, validate_results
-
-source = Path("data/Telco-Customer-Churn.csv")
-output = Path("outputs/reproduction")
-if output.exists():
-    raise FileExistsError("Choose a new output directory")
-prepare(source, output)
-tune(source, output)
-evaluate(source, output)
-validate_results(source, output)
-PY
+uv sync --locked
+uv run --locked python -m unittest discover -v
+uv run --locked python -m src.audit_project
+uv run --locked --with-requirements requirements-reporting.txt python -m src.report_analysis
+uv run --locked --with-requirements requirements-reporting.txt python -m src.make_figures_extra
+uv run --locked python -m src.write_evidence_notes
 ```
 
-This repeats the same fixed analysis for reproducibility, not a new tuning round.
-For descriptive outputs alone, run `uv run --locked python -m src.overview`.
-All scripts expect the repository root as working directory.
+With the existing Nix environment, use `nix develop` and `just sync`.
+Run `just` for the available audit, test, viewer, report and packaging commands.
 
-## Method and interpretation
+The figure commands are postprocessing of native exports; they fit no models.
+All paths are resolved within this project. Plotting dependencies are pinned separately
+in `requirements-reporting.txt` so the modelling environment is not silently changed.
 
-- Churn = Yes is positive. All 19 candidate predictors are retained; `customerID`
-  is only for tracing and split reproduction.
-- Fixed-seed (`42`), stratified 80/20 split; saved IDs and their order are shared.
-- Blank `TotalCharges` values become missing. Numerical median imputation and
-  categorical one-hot encoding are learned inside each training fold.
-  `SeniorCitizen` is categorical. Numerical scaling is used only for Logistic Regression.
-- Model selection uses mean validation ROC-AUC, never test metrics. Selected settings
-  and a probability threshold of `> 0.5` (ties → No) are frozen before final fitting.
-- ROC-AUC uses probabilities. Precision, recall, F1 and confusion matrices use
-  thresholded predictions; undefined precision is reported as zero.
-- Final RF permutation importance is post-hoc interpretation, not feature selection.
-  Logistic odds ratios use category coefficient differences or one numeric
-  training standard deviation.
+To repeat the fixed Python reference, choose a **new, unused** output directory:
 
-Correlated charges, tenure and service subscriptions can make conditional coefficients
-differ from unadjusted descriptive patterns. In particular, the fitted negative
-`MonthlyCharges` coefficient does **not** mean raising prices prevents churn.
-Structurally dependent service categories also limit isolated category comparisons.
+```sh
+uv run --locked python -m src.reproduce_reference --output outputs/reproduction
+```
 
-The dataset records subscribed services, not usage intensity. Associations are not
-causal effects. Earlier descriptive exploration included the eventual test customers;
-the test set is not a fully untouched confirmatory holdout. A random split does not
-establish future-time performance, fairness or intervention benefit.
+The delivered Python reference is in `outputs/python_reference/`, clearly separated
+from the authoritative KNIME results. It contains saved fitted pipelines, the exact
+executed model source archive, input/settings hashes and a numerical-environment record.
+Existing frozen outputs are protected against accidental overwrites. Source data are
+preserved unchanged. Native and Python implementations have distinct solvers/penalties
+and random-number generators; matching numeric settings do not imply identical fits.
 
-Frozen settings record library versions and source/code hashes at evaluation time.
-Later audit/documentation changes do not replace that historical record.
-The native KNIME node mapping, settings, connections, extensions and platform
-differences are in [`knime/README.md`](knime/README.md). KNIME was unavailable;
-no imported/executed `.knwf` or course PDF is supplied.
+## Package and finish the submission
+
+```sh
+uv run --locked python -m src.package_project
+```
+
+This creates the complete analysis ZIP with dataset, native workflows, code, verified
+exports and evidence figures. It excludes intermediate authoring folders and caches.
+The archive is `telco-analysis.zip` in the repository root; `just package custom.zip`
+chooses another filename. Existing ZIP archives and local environments are excluded.
+It is not the course submission until your PDF report is added. Include group names
+and student IDs in that report and complete the required Blackboard submission.
+No material has been submitted or sent to the professor by these scripts.
+
+The earlier Python results remain unchanged under `outputs/modelling/` for historical
+traceability. They are not the current KNIME evidence or the new Python reference.
+
+Source: [IBM Telco Customer Churn](https://github.com/IBM/telco-customer-churn-on-icp4d).
+The included CSV exactly matches that source.

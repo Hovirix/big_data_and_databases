@@ -8,8 +8,8 @@ One row represents one customer. These are descriptive results, not model evalua
 From the repository root, using the pandas dependency in `pyproject.toml`:
 
 ```sh
-nix develop --command uv run python overview.py
-nix develop --command uv run python -m unittest test_overview.py
+uv run --locked python -m src.overview
+uv run --locked python -m unittest tests.test_overview
 ```
 
 The source CSV is read only. Outputs in `outputs/` are regenerated.
@@ -69,14 +69,10 @@ The data describes subscribed services, not measured usage: no call minutes,
 data consumption or viewing activity. Use "subscribed services" in the question
 or explicitly acknowledge this mismatch.
 
-The tables describe associations; predictive performance is not established yet.
-Next compare Logistic Regression and Random Forest against a majority baseline
-using a shared fixed-seed stratified 80/20 split. Retain customerID for tracing,
-never as a predictor, and retain tenure as a candidate predictor.
-Fit preprocessing and tune models only within training data and validation folds.
-Reserve test data for final ROC-AUC (probabilities), precision, recall, F1 and
-confusion matrices. Accuracy alone is inadequate: always predicting No gives
-73.46% accuracy here but zero churn recall.
+These tables describe associations, not model performance. The completed native
+model comparison and interpretation are in `outputs/native/core/` and the
+training-only diagnostics in `outputs/native/diagnostics/`. Preparation is learned
+within each appropriate fitting scope. Customer identifiers are never predictors.
 
 Use Logistic Regression coefficients/odds ratios and Random Forest permutation
 importance for model interpretation; related predictors such as tenure and

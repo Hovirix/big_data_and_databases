@@ -1,7 +1,7 @@
 # Churn across customer groups
 
 Source: [IBM Telco Customer Churn](https://github.com/IBM/telco-customer-churn-on-icp4d).
-Reproduce from the repository root: `nix develop --command uv run python overview.py`.
+Reproduce from the repository root: `uv run --locked python -m src.overview`.
 
 Overall churn: **26.54%**.
 Churn rate = churners / customers within each group × 100.

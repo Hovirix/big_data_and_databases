@@ -1,0 +1,48 @@
+"Logit","Variable","Coeff."
+"Yes","numeric__tenure",-1.2843309836087815
+"Yes","numeric__MonthlyCharges",-2.0155901047164178
+"Yes","numeric__TotalCharges",0.5618409905217542
+"Yes","categorical__gender_Female",-0.028055304243406493
+"Yes","categorical__gender_Male",-0.004327730182770726
+"Yes","categorical__SeniorCitizen_0",-0.0889230232313047
+"Yes","categorical__SeniorCitizen_1",0.05653998880448732
+"Yes","categorical__Partner_No",-0.026854775082527923
+"Yes","categorical__Partner_Yes",-0.005528259344447822
+"Yes","categorical__Dependents_No",0.0968666172980551
+"Yes","categorical__Dependents_Yes",-0.1292496517241764
+"Yes","categorical__PhoneService_No",-0.3201398422615296
+"Yes","categorical__PhoneService_Yes",0.28775680783577945
+"Yes","categorical__MultipleLines_No",-0.16528039403586456
+"Yes","categorical__MultipleLines_No phone service",-0.3201398422615296
+"Yes","categorical__MultipleLines_Yes",0.4530372018713536
+"Yes","categorical__InternetService_DSL",-1.0168170674472563
+"Yes","categorical__InternetService_Fiber optic",1.448580176276548
+"Yes","categorical__InternetService_No",-0.4641461432537902
+"Yes","categorical__OnlineSecurity_No",0.26253882200791007
+"Yes","categorical__OnlineSecurity_No internet service",-0.4641461432537902
+"Yes","categorical__OnlineSecurity_Yes",0.16922428681945564
+"Yes","categorical__OnlineBackup_No",0.13986350048895269
+"Yes","categorical__OnlineBackup_No internet service",-0.4641461432537902
+"Yes","categorical__OnlineBackup_Yes",0.29189960833866313
+"Yes","categorical__DeviceProtection_No",0.07067602017835829
+"Yes","categorical__DeviceProtection_No internet service",-0.4641461432537902
+"Yes","categorical__DeviceProtection_Yes",0.36108708864944833
+"Yes","categorical__TechSupport_No",0.23624581186819626
+"Yes","categorical__TechSupport_No internet service",-0.4641461432537902
+"Yes","categorical__TechSupport_Yes",0.19551729695860495
+"Yes","categorical__StreamingTV_No",-0.22709158143069583
+"Yes","categorical__StreamingTV_No internet service",-0.4641461432537902
+"Yes","categorical__StreamingTV_Yes",0.6588546902579336
+"Yes","categorical__StreamingMovies_No",-0.22802187806720872
+"Yes","categorical__StreamingMovies_No internet service",-0.4641461432537902
+"Yes","categorical__StreamingMovies_Yes",0.6597849868965161
+"Yes","categorical__Contract_Month-to-month",0.6816278158288712
+"Yes","categorical__Contract_One year",-0.017927638211426827
+"Yes","categorical__Contract_Two year",-0.6960832120433555
+"Yes","categorical__PaperlessBilling_No",-0.2010651284509517
+"Yes","categorical__PaperlessBilling_Yes",0.1686820940238225
+"Yes","categorical__PaymentMethod_Bank transfer (automatic)",-0.11592314020814387
+"Yes","categorical__PaymentMethod_Credit card (automatic)",-0.14378841312546567
+"Yes","categorical__PaymentMethod_Electronic check",0.2682329533590896
+"Yes","categorical__PaymentMethod_Mailed check",-0.04090443445163913
+"Yes","Constant",-2.7968923420472334

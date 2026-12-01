@@ -1,0 +1,14 @@
+{
+  "native_input_sha256": {
+    "outputs/native/core/test_predictions.csv": "560606c012d797fb7eee798a8b5232eaaaaf7bfcbc29a41d3d838d5da7de9979",
+    "outputs/native/diagnostics/diagnostic_oof_predictions.csv": "df5549fbfe417789ed17664fad77ab2fa2aa8eb7ba5e589bc86b663075d7dd80",
+    "outputs/native/core/native_permutation_importance.csv": "a2b0fedbecd9dc743b4e963ed5d03191a45000cd2c6c1da04a113891d734b78e",
+    "analysis_plan.json": "e8f76379afbf5a3e8fbe5d33694bd12372df797fb694121624f01914af424a31",
+    "src/report_analysis.py": "bf960469cab6acbc5f4cc8ef109c863b7c8b2f6fd7c9034baad3aa93266a3677",
+    "src/prepare_native_inputs.py": "cbbed6ba57fccef2f034dcfa855741720978dd8a55496a55ac784069744b2460"
+  },
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261129,
+  "model_fitting_performed": false,
+  "claims": "Retrospective benchmark and sensitivity analysis; no causal retention effect or untouched prospective test is claimed."
+}

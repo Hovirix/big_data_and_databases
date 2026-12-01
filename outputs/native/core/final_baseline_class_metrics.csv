@@ -1,0 +1,4 @@
+"row ID","TruePositives","FalsePositives","TrueNegatives","FalseNegatives","Recall","Precision","Sensitivity","Specificity","F-measure","Accuracy","Cohen's kappa"
+"No",1035,374,0,0,1,0.7345635202271115,1,0,0.8469721767594108,,
+"Yes",0,0,1035,374,0,,0,1,,,
+"Overall",,,,,,,,,,0.7345635202271115,0

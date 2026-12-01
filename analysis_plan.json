@@ -1,0 +1,76 @@
+{
+  "scope": "Supplementary retrospective robustness analysis. Existing train/test memberships and frozen primary model settings remain unchanged. No test results choose preprocessing, features, models, or operating policies.",
+  "research_question": "To what extent can customer demographics, subscription characteristics, and subscribed services predict customer churn, and which factors are most strongly associated with churn?",
+  "features": [
+    "all_19",
+    "without_total_charges",
+    "without_demographics",
+    "demographics_only",
+    "subscriptions_only",
+    "services_only"
+  ],
+  "missing_value_sensitivity": [
+    "training_median",
+    "zero_for_blank_TotalCharges"
+  ],
+  "diagnostic_design": "Five saved stratified validation folds of the original training set, frozen parameters for both families. Full model is the primary benchmark; alternatives are sensitivity comparisons, not test-driven replacements.",
+  "primary_models": {
+    "logistic_regression": {
+      "native_prior_variance": 10,
+      "solver": "SAG"
+    },
+    "random_forest": {
+      "trees": 300,
+      "depth": 10,
+      "minimum_child_size": 5,
+      "seed": 42
+    }
+  },
+  "permutation_importance": {
+    "native_forest": "frozen primary KNIME forest",
+    "scope": "original test customers; interpretation only, no feature selection",
+    "repeats": 10,
+    "seed": 20261129,
+    "units": "Original feature blocks and predeclared correlated/domain groups"
+  },
+  "operating_policy": {
+    "benchmark_threshold": 0.5,
+    "primary_contact_capacity_fraction": 0.1,
+    "sensitivity_capacity_fractions": [
+      0.05,
+      0.2
+    ],
+    "ties": "customerID ascending",
+    "policy_selection_scope": "training out-of-fold predictions only; no test-optimised threshold",
+    "rounding": "floor(capacity_fraction * cohort_size); at most the stated capacity"
+  },
+  "business_assumptions": {
+    "units": "illustrative currency units, not measured costs",
+    "primary_contact_cost": 10,
+    "primary_retained_customer_margin": 200,
+    "primary_causal_prevention_probability": 0.2,
+    "contact_cost_grid": [
+      5,
+      10,
+      20
+    ],
+    "margin_grid": [
+      100,
+      200,
+      400
+    ],
+    "prevention_grid": [
+      0.05,
+      0.1,
+      0.2
+    ]
+  },
+  "uncertainty": {
+    "method": "paired class-stratified bootstrap of frozen test predictions",
+    "replicates": 2000,
+    "seed": 20261129,
+    "limitation": "Conditional on fitted models and this split; does not cover training variability or causal intervention effects"
+  },
+  "source_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "feature_retention_rule": "Retain the frozen 19-predictor primary benchmark. Use training-only ablation to justify it and identify simpler future candidates; do not replace the benchmark based on test outcomes."
+}

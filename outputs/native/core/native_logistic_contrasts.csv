@@ -1,0 +1,31 @@
+"predictor","comparison","interpretation","log_odds_contrast","odds_ratio"
+"tenure","One training standard deviation increase","Correlated conditional association; not a causal effect",-1.2843309836087815,0.276835729332912
+"MonthlyCharges","One training standard deviation increase","Correlated conditional association; not a causal effect",-2.0155901047164178,0.13324175357521695
+"TotalCharges","One training standard deviation increase","Correlated conditional association; not a causal effect",0.5618409905217542,1.753898440327227
+"gender","Male versus Female","Regularized conditional association; no significance or causal claim",0.02372757406063577,1.0240113126444472
+"SeniorCitizen","1 versus 0","Regularized conditional association; no significance or causal claim",0.14546301203579204,1.1565749544380002
+"Partner","Yes versus No","Regularized conditional association; no significance or causal claim",0.0213265157380801,1.02155555115292
+"Dependents","Yes versus No","Regularized conditional association; no significance or causal claim",-0.2261162690222315,0.7976253571537386
+"PhoneService","Yes versus No","Structural dependency: do not interpret as an isolated feasible change",0.6078966500973091,1.8365643958338986
+"MultipleLines","No phone service versus No","Structural dependency: do not interpret as an isolated feasible change",-0.15485944822566503,0.8565355566159284
+"MultipleLines","Yes versus No","Regularized conditional association; no significance or causal claim",0.6183175959072181,1.8558032030584029
+"InternetService","Fiber optic versus DSL","Regularized conditional association; no significance or causal claim",2.465397243723804,11.768156049712129
+"InternetService","No versus DSL","Structural dependency: do not interpret as an isolated feasible change",0.5526709241934661,1.7378885931655368
+"OnlineSecurity","No internet service versus No","Structural dependency: do not interpret as an isolated feasible change",-0.7266849652617002,0.48350918602015847
+"OnlineSecurity","Yes versus No","Regularized conditional association; no significance or causal claim",-0.09331453518845442,0.9109069429453541
+"OnlineBackup","No internet service versus No","Structural dependency: do not interpret as an isolated feasible change",-0.6040096437427429,0.5466155027498916
+"OnlineBackup","Yes versus No","Regularized conditional association; no significance or causal claim",0.15203610784971044,1.16420227251388
+"DeviceProtection","No internet service versus No","Structural dependency: do not interpret as an isolated feasible change",-0.5348221634321485,0.5857734528229412
+"DeviceProtection","Yes versus No","Regularized conditional association; no significance or causal claim",0.29041106847109005,1.3369769641581168
+"TechSupport","No internet service versus No","Structural dependency: do not interpret as an isolated feasible change",-0.7003919551219865,0.49639070277800856
+"TechSupport","Yes versus No","Regularized conditional association; no significance or causal claim",-0.04072851490959131,0.960089744620818
+"StreamingTV","No internet service versus No","Structural dependency: do not interpret as an isolated feasible change",-0.2370545618230944,0.7889482403889191
+"StreamingTV","Yes versus No","Regularized conditional association; no significance or causal claim",0.8859462716886295,2.425278278166047
+"StreamingMovies","No internet service versus No","Structural dependency: do not interpret as an isolated feasible change",-0.2361242651865815,0.7896825377875776
+"StreamingMovies","Yes versus No","Regularized conditional association; no significance or causal claim",0.8878068649637249,2.4297949351484585
+"Contract","One year versus Month-to-month","Regularized conditional association; no significance or causal claim",-0.6995554540402981,0.4968061078569987
+"Contract","Two year versus Month-to-month","Regularized conditional association; no significance or causal claim",-1.3777110278722269,0.2521550689183054
+"PaperlessBilling","Yes versus No","Regularized conditional association; no significance or causal claim",0.3697472224747742,1.4473687061389202
+"PaymentMethod","Credit card (automatic) versus Bank transfer (automatic)","Regularized conditional association; no significance or causal claim",-0.0278652729173218,0.9725193826746312
+"PaymentMethod","Electronic check versus Bank transfer (automatic)","Regularized conditional association; no significance or causal claim",0.38415609356723346,1.4683746276279597
+"PaymentMethod","Mailed check versus Bank transfer (automatic)","Regularized conditional association; no significance or causal claim",0.07501870575650474,1.0779043137116782

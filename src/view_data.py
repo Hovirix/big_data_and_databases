@@ -1,4 +1,4 @@
-"""Generate an offline viewer: nix develop --command uv run --locked python -m src.view_data"""
+"""Generate an offline viewer: uv run --locked python -m src.view_data"""
 
 import hashlib
 from html import escape
@@ -16,7 +16,7 @@ def create_view(source=Path("data/Telco-Customer-Churn.csv"), output=Path("outpu
     if set(raw.columns) != {field[0] for field in FIELDS} or raw.empty:
         raise ValueError("Expected the nonempty Telco dataset")
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    settings_path = Path("outputs/modelling/settings.json")
+    settings_path = Path("outputs/python_reference/settings.json")
     match = "No saved modelling fingerprint available."
     if settings_path.exists():
         expected = json.loads(settings_path.read_text())["source_sha256"]

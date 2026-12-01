@@ -1,0 +1,176 @@
+{
+  "source_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "native_reference_sha256": "5ef070d128f3eeb41401de9df531a8ca5454a73d0846e4f4c12090c6da274128",
+  "auxiliary_sha256": "afbae6e52be02f89cd6d56d2565e6e706133b870d29fe30f295ca51974e80738",
+  "test_customers": 1409,
+  "blocks": {
+    "tenure": [
+      "numeric__tenure"
+    ],
+    "MonthlyCharges": [
+      "numeric__MonthlyCharges"
+    ],
+    "TotalCharges": [
+      "numeric__TotalCharges"
+    ],
+    "gender": [
+      "categorical__gender_Female",
+      "categorical__gender_Male"
+    ],
+    "SeniorCitizen": [
+      "categorical__SeniorCitizen_0",
+      "categorical__SeniorCitizen_1"
+    ],
+    "Partner": [
+      "categorical__Partner_No",
+      "categorical__Partner_Yes"
+    ],
+    "Dependents": [
+      "categorical__Dependents_No",
+      "categorical__Dependents_Yes"
+    ],
+    "PhoneService": [
+      "categorical__PhoneService_No",
+      "categorical__PhoneService_Yes"
+    ],
+    "MultipleLines": [
+      "categorical__MultipleLines_No",
+      "categorical__MultipleLines_No phone service",
+      "categorical__MultipleLines_Yes"
+    ],
+    "InternetService": [
+      "categorical__InternetService_DSL",
+      "categorical__InternetService_Fiber optic",
+      "categorical__InternetService_No"
+    ],
+    "OnlineSecurity": [
+      "categorical__OnlineSecurity_No",
+      "categorical__OnlineSecurity_No internet service",
+      "categorical__OnlineSecurity_Yes"
+    ],
+    "OnlineBackup": [
+      "categorical__OnlineBackup_No",
+      "categorical__OnlineBackup_No internet service",
+      "categorical__OnlineBackup_Yes"
+    ],
+    "DeviceProtection": [
+      "categorical__DeviceProtection_No",
+      "categorical__DeviceProtection_No internet service",
+      "categorical__DeviceProtection_Yes"
+    ],
+    "TechSupport": [
+      "categorical__TechSupport_No",
+      "categorical__TechSupport_No internet service",
+      "categorical__TechSupport_Yes"
+    ],
+    "StreamingTV": [
+      "categorical__StreamingTV_No",
+      "categorical__StreamingTV_No internet service",
+      "categorical__StreamingTV_Yes"
+    ],
+    "StreamingMovies": [
+      "categorical__StreamingMovies_No",
+      "categorical__StreamingMovies_No internet service",
+      "categorical__StreamingMovies_Yes"
+    ],
+    "Contract": [
+      "categorical__Contract_Month-to-month",
+      "categorical__Contract_One year",
+      "categorical__Contract_Two year"
+    ],
+    "PaperlessBilling": [
+      "categorical__PaperlessBilling_No",
+      "categorical__PaperlessBilling_Yes"
+    ],
+    "PaymentMethod": [
+      "categorical__PaymentMethod_Bank transfer (automatic)",
+      "categorical__PaymentMethod_Credit card (automatic)",
+      "categorical__PaymentMethod_Electronic check",
+      "categorical__PaymentMethod_Mailed check"
+    ],
+    "GROUP_demographics": [
+      "categorical__gender_Female",
+      "categorical__gender_Male",
+      "categorical__SeniorCitizen_0",
+      "categorical__SeniorCitizen_1",
+      "categorical__Partner_No",
+      "categorical__Partner_Yes",
+      "categorical__Dependents_No",
+      "categorical__Dependents_Yes"
+    ],
+    "GROUP_subscriptions": [
+      "numeric__tenure",
+      "categorical__Contract_Month-to-month",
+      "categorical__Contract_One year",
+      "categorical__Contract_Two year",
+      "categorical__PaperlessBilling_No",
+      "categorical__PaperlessBilling_Yes",
+      "categorical__PaymentMethod_Bank transfer (automatic)",
+      "categorical__PaymentMethod_Credit card (automatic)",
+      "categorical__PaymentMethod_Electronic check",
+      "categorical__PaymentMethod_Mailed check",
+      "numeric__MonthlyCharges",
+      "numeric__TotalCharges"
+    ],
+    "GROUP_services": [
+      "categorical__PhoneService_No",
+      "categorical__PhoneService_Yes",
+      "categorical__MultipleLines_No",
+      "categorical__MultipleLines_No phone service",
+      "categorical__MultipleLines_Yes",
+      "categorical__InternetService_DSL",
+      "categorical__InternetService_Fiber optic",
+      "categorical__InternetService_No",
+      "categorical__OnlineSecurity_No",
+      "categorical__OnlineSecurity_No internet service",
+      "categorical__OnlineSecurity_Yes",
+      "categorical__OnlineBackup_No",
+      "categorical__OnlineBackup_No internet service",
+      "categorical__OnlineBackup_Yes",
+      "categorical__DeviceProtection_No",
+      "categorical__DeviceProtection_No internet service",
+      "categorical__DeviceProtection_Yes",
+      "categorical__TechSupport_No",
+      "categorical__TechSupport_No internet service",
+      "categorical__TechSupport_Yes",
+      "categorical__StreamingTV_No",
+      "categorical__StreamingTV_No internet service",
+      "categorical__StreamingTV_Yes",
+      "categorical__StreamingMovies_No",
+      "categorical__StreamingMovies_No internet service",
+      "categorical__StreamingMovies_Yes"
+    ],
+    "GROUP_tenure_and_total_charges": [
+      "numeric__tenure",
+      "numeric__TotalCharges"
+    ],
+    "GROUP_internet_and_addons": [
+      "categorical__InternetService_DSL",
+      "categorical__InternetService_Fiber optic",
+      "categorical__InternetService_No",
+      "categorical__OnlineSecurity_No",
+      "categorical__OnlineSecurity_No internet service",
+      "categorical__OnlineSecurity_Yes",
+      "categorical__OnlineBackup_No",
+      "categorical__OnlineBackup_No internet service",
+      "categorical__OnlineBackup_Yes",
+      "categorical__DeviceProtection_No",
+      "categorical__DeviceProtection_No internet service",
+      "categorical__DeviceProtection_Yes",
+      "categorical__TechSupport_No",
+      "categorical__TechSupport_No internet service",
+      "categorical__TechSupport_Yes",
+      "categorical__StreamingTV_No",
+      "categorical__StreamingTV_No internet service",
+      "categorical__StreamingTV_Yes",
+      "categorical__StreamingMovies_No",
+      "categorical__StreamingMovies_No internet service",
+      "categorical__StreamingMovies_Yes"
+    ]
+  },
+  "repeats": 10,
+  "baseline_groups": 1,
+  "permutation_groups": 240,
+  "seed_rule": "numpy default_rng(20261129 + repeat), same customer permutation across blocks for each repeat",
+  "purpose": "Deterministic perturbation data only. Native frozen KNIME forest supplies all probabilities; native ROC nodes compute all AUCs. No fitting or feature selection uses these test perturbations."
+}
